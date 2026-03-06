@@ -1,0 +1,58 @@
+import { Mail, Linkedin, Instagram } from "lucide-react";
+
+const contacts = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: "raquel@email.com",
+    href: "mailto:raquel@email.com",
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    value: "/in/raquellima",
+    href: "https://linkedin.com",
+  },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    value: "@raquellima",
+    href: "https://instagram.com",
+  },
+];
+
+const ContactSection = () => {
+  return (
+    <section id="contact" className="py-24 gradient-lilac-pink">
+      <div className="container mx-auto px-6 max-w-2xl text-center">
+        <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Contact</p>
+        <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+          Let's work together 💌
+        </h2>
+        <p className="font-body text-muted-foreground mb-12">
+          Feel free to reach out — I'd love to connect!
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
+          {contacts.map((contact) => (
+            <a
+              key={contact.label}
+              href={contact.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-4 border border-border/50 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300 w-full sm:w-auto"
+            >
+              <contact.icon size={20} className="text-accent" />
+              <div className="text-left">
+                <p className="font-body text-xs text-muted-foreground">{contact.label}</p>
+                <p className="font-body text-sm font-medium text-foreground">{contact.value}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ContactSection;
