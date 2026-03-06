@@ -3,7 +3,7 @@ import { Mail, Linkedin, Instagram } from "lucide-react";
 const contacts = [
   {
     icon: Mail,
-    label: "Email",
+    label: "E-mail",
     value: "raquel@email.com",
     href: "mailto:raquel@email.com",
   },
@@ -25,12 +25,12 @@ const ContactSection = () => {
   return (
     <section id="contact" className="py-24 gradient-lilac-pink">
       <div className="container mx-auto px-6 max-w-2xl text-center">
-        <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Contact</p>
+        <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Contato</p>
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
-          Let's work together 💌
+          Vamos trabalhar juntos 💌
         </h2>
         <p className="font-body text-muted-foreground mb-12">
-          Feel free to reach out — I'd love to connect!
+          Fique à vontade para entrar em contato — adoraria me conectar!
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
