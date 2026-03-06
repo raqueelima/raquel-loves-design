@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raquel Lima – UX/UI Designer</title>
+  <meta name="description" content="Portfólio de Raquel Lima, Designer UX/UI em formação." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --background: #ffffff;
+      --foreground: #0b0b0b;
+      --primary: #0b0b0b;
+      --primary-fg: #ffffff;
+      --secondary: #c8a2ff;
+      --accent: #ff4fa3;
+      --accent-fg: #ffffff;
+      --muted: #f0e8f8;
+      --muted-fg: #666666;
+      --border: #e5dced;
+      --lilac-soft: #f0e8f8;
+      --pink-soft: #fce8f2;
+      --radius: 1rem;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255,255,255,0.8); backdrop-filter: blur(12px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; padding-bottom: 1rem; }
+    .navbar-brand { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; color: var(--foreground); }
+    .navbar-brand span { background: linear-gradient(135deg, var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { list-style: none; display: flex; gap: 2rem; }
+    .nav-links a { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--muted-fg); transition: color 0.3s; }
+    .nav-links a:hover { color: var(--foreground); }
+    .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--foreground); }
+    .mobile-menu { display: none; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+      .mobile-menu.active { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem; border-top: 1px solid var(--border); background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); }
+      .mobile-menu a { text-decoration: none; font-size: 1rem; font-weight: 500; color: var(--muted-fg); }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; position: relative; overflow: hidden; padding-top: 5rem;
+    }
+    .hero-blob1 { position: absolute; top: 5rem; right: 2rem; width: 18rem; height: 18rem; border-radius: 50%; background: var(--lilac-soft); opacity: 0.6; filter: blur(60px); animation: float 3s ease-in-out infinite; }
+    .hero-blob2 { position: absolute; bottom: 5rem; left: 2rem; width: 24rem; height: 24rem; border-radius: 50%; background: var(--pink-soft); opacity: 0.4; filter: blur(60px); animation: float 3s ease-in-out infinite 1.5s; }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-label { font-size: 0.875rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 700; margin-bottom: 1rem; }
+    .hero h1 span { background: linear-gradient(135deg, var(--secondary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-subtitle { font-size: 1.125rem; color: var(--muted-fg); margin-bottom: 0.5rem; }
+    .hero-desc { font-size: 1rem; color: var(--muted-fg); max-width: 32rem; margin: 0 auto 2.5rem; }
+    .hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+    .btn-primary { display: inline-block; padding: 0.75rem 2rem; border-radius: 9999px; background: var(--primary); color: var(--primary-fg); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.3s; }
+    .btn-primary:hover { box-shadow: 0 0 20px rgba(200,162,255,0.3); transform: scale(1.05); }
+    .btn-outline { display: inline-block; padding: 0.75rem 2rem; border-radius: 9999px; border: 2px solid var(--accent); color: var(--accent); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: all 0.3s; }
+    .btn-outline:hover { background: var(--accent); color: var(--accent-fg); transform: scale(1.05); }
+
+    /* ── About ── */
+    .about { padding: 6rem 0; text-align: center; }
+    .section-label { font-size: 0.875rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .section-title { font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 700; margin-bottom: 2rem; }
+    .about-text { max-width: 48rem; margin: 0 auto; font-size: 1rem; line-height: 1.8; color: var(--muted-fg); }
+    .about-divider { width: 5rem; height: 4px; border-radius: 9999px; background: linear-gradient(135deg, var(--secondary), var(--accent)); margin: 2.5rem auto 0; }
+
+    /* ── Skills ── */
+    .skills { padding: 6rem 0; background: linear-gradient(135deg, var(--lilac-soft), var(--pink-soft)); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1.25rem; max-width: 56rem; margin: 0 auto; }
+    .skill-card {
+      background: rgba(255,255,255,0.8); backdrop-filter: blur(8px);
+      border-radius: 1rem; padding: 1.5rem; text-align: center;
+      border: 1px solid rgba(229,220,237,0.5); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    .skill-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: scale(1.05); }
+    .skill-emoji { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+    .skill-name { font-size: 0.875rem; font-weight: 500; }
+
+    /* ── Projects ── */
+    .projects { padding: 6rem 0; }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; max-width: 72rem; margin: 0 auto; }
+    .project-card {
+      border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(229,220,237,0.5);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.3s; background: var(--background);
+    }
+    .project-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-4px); }
+    .project-card img { width: 100%; height: 13rem; object-fit: cover; transition: transform 0.5s; }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card .card-body { padding: 1.5rem; }
+    .project-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .project-card p { font-size: 0.875rem; color: var(--muted-fg); line-height: 1.6; margin-bottom: 1.25rem; }
+    .btn-case { display: inline-block; padding: 0.625rem 1.5rem; border-radius: 9999px; background: rgba(200,162,255,0.2); color: var(--foreground); font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; border: none; cursor: pointer; transition: all 0.3s; }
+    .btn-case:hover { background: var(--secondary); color: var(--foreground); }
+
+    /* ── Contact ── */
+    .contact { padding: 6rem 0; background: linear-gradient(135deg, var(--lilac-soft), var(--pink-soft)); text-align: center; }
+    .contact-desc { color: var(--muted-fg); margin-bottom: 3rem; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+    .contact-card {
+      display: flex; align-items: center; gap: 0.75rem;
+      background: rgba(255,255,255,0.8); backdrop-filter: blur(8px);
+      border-radius: 1rem; padding: 1rem 1.5rem;
+      border: 1px solid rgba(229,220,237,0.5); box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      text-decoration: none; color: var(--foreground); transition: all 0.3s;
+    }
+    .contact-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: scale(1.05); }
+    .contact-icon { color: var(--accent); font-size: 1.25rem; }
+    .contact-label { font-size: 0.75rem; color: var(--muted-fg); }
+    .contact-value { font-size: 0.875rem; font-weight: 500; }
+
+    /* ── Footer ── */
+    .footer { padding: 2rem 0; border-top: 1px solid rgba(229,220,237,0.5); text-align: center; }
+    .footer p { font-size: 0.875rem; color: var(--muted-fg); }
+
+    /* ── Animations ── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.6s ease-out forwards; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="navbar-brand">Raquel<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#skills">Habilidades</a></li>
+      <li><a href="#projects">Projetos</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="document.getElementById('mobile-menu').classList.toggle('active')">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#about" onclick="document.getElementById('mobile-menu').classList.remove('active')">Sobre</a>
+    <a href="#skills" onclick="document.getElementById('mobile-menu').classList.remove('active')">Habilidades</a>
+    <a href="#projects" onclick="document.getElementById('mobile-menu').classList.remove('active')">Projetos</a>
+    <a href="#contact" onclick="document.getElementById('mobile-menu').classList.remove('active')">Contato</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-blob1"></div>
+  <div class="hero-blob2"></div>
+  <div class="hero-content animate-fade-up">
+    <p class="hero-label">Portfólio</p>
+    <h1>Raquel <span>Lima</span></h1>
+    <p class="hero-subtitle">Designer UX/UI em formação</p>
+    <p class="hero-desc">Estudante de Sistemas de Informação apaixonada por criar experiências digitais intuitivas e bonitas.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">Ver Projetos</a>
+      <a href="#contact" class="btn-outline">Contato</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="container">
+    <p class="section-label">Sobre Mim</p>
+    <h2 class="section-title">Prazer em conhecê-lo! ✨</h2>
+    <p class="about-text">
+      Sou a Raquel, estudante de Sistemas de Informação com uma grande paixão por Design UX/UI.
+      Acredito que um bom design vai além da estética — é sobre entender pessoas,
+      resolver problemas reais e criar experiências digitais que sejam intuitivas e encantadoras.
+      Estou sempre aprendendo sobre usabilidade, acessibilidade e design systems para criar
+      interfaces que realmente se conectem com os usuários.
+    </p>
+    <div class="about-divider"></div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+  <div class="container" style="text-align:center;">
+    <p class="section-label">Habilidades</p>
+    <h2 class="section-title">O que eu faço de melhor</h2>
+    <div class="skills-grid">
+      <div class="skill-card"><span class="skill-emoji">🔍</span><p class="skill-name">Pesquisa UX</p></div>
+      <div class="skill-card"><span class="skill-emoji">✏️</span><p class="skill-name">Wireframing</p></div>
+      <div class="skill-card"><span class="skill-emoji">🧩</span><p class="skill-name">Prototipação</p></div>
+      <div class="skill-card"><span class="skill-emoji">🎨</span><p class="skill-name">Design de UI</p></div>
+      <div class="skill-card"><span class="skill-emoji">💜</span><p class="skill-name">Figma</p></div>
+      <div class="skill-card"><span class="skill-emoji">📐</span><p class="skill-name">Design Systems</p></div>
+      <div class="skill-card"><span class="skill-emoji">🌐</span><p class="skill-name">HTML &amp; CSS</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="projects" id="projects">
+  <div class="container" style="text-align:center;">
+    <p class="section-label">Projetos</p>
+    <h2 class="section-title">Trabalhos Selecionados</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop" alt="Redesign de App Mobile" /></div>
+        <div class="card-body">
+          <h3>Redesign de App Mobile</h3>
+          <p>Um redesign completo de um aplicativo mobile focado em melhorar a usabilidade e criar um fluxo de navegação mais intuitivo.</p>
+          <button class="btn-case">Ver Case Study</button>
+        </div>
+      </div>
+      <div class="project-card">
+        <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Conceito de Dashboard UI" /></div>
+        <div class="card-body">
+          <h3>Conceito de Dashboard UI</h3>
+          <p>Um conceito de dashboard limpo e moderno com componentes de visualização de dados e um layout amigável.</p>
+          <button class="btn-case">Ver Case Study</button>
+        </div>
+      </div>
+      <div class="project-card">
+        <div style="overflow:hidden;"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop" alt="Case Study de E-commerce" /></div>
+        <div class="card-body">
+          <h3>Case Study de E-commerce</h3>
+          <p>Um estudo de caso UX completo explorando a experiência de compra online com melhorias baseadas em pesquisa.</p>
+          <button class="btn-case">Ver Case Study</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label">Contato</p>
+    <h2 class="section-title">Vamos trabalhar juntos 💌</h2>
+    <p class="contact-desc">Fique à vontade para entrar em contato — adoraria me conectar!</p>
+    <div class="contact-links">
+      <a href="mailto:raqueelima1@gmail.com" class="contact-card" target="_blank">
+        <span class="contact-icon">✉️</span>
+        <div>
+          <p class="contact-label">E-mail</p>
+          <p class="contact-value">raqueelima1@gmail.com</p>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/raquel-lima-a72046269/" class="contact-card" target="_blank">
+        <span class="contact-icon">💼</span>
+        <div>
+          <p class="contact-label">LinkedIn</p>
+          <p class="contact-value">/in/raquel-lima</p>
+        </div>
+      </a>
+      <a href="https://instagram.com/raquelima.ux" class="contact-card" target="_blank">
+        <span class="contact-icon">📸</span>
+        <div>
+          <p class="contact-label">Instagram</p>
+          <p class="contact-value">@raquelima.ux</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 Raquel Lima – UX/UI Designer</p>
+  </div>
+</footer>
+
+</body>
+</html>
