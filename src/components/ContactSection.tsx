@@ -4,20 +4,20 @@ const contacts = [
   {
     icon: Mail,
     label: "E-mail",
-    value: "raquel@email.com",
-    href: "mailto:raquel@email.com",
+    value: "raqueelima1@gmail.com",
+    href: "mailto:raqueelima1@gmail.com",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
-    value: "/in/raquellima",
-    href: "https://linkedin.com",
+    value: "/in/raquel-lima",
+    href: "https://www.linkedin.com/in/raquel-lima-a72046269/",
   },
   {
     icon: Instagram,
     label: "Instagram",
-    value: "@raquellima",
-    href: "https://instagram.com",
+    value: "@raquelima.ux",
+    href: "https://instagram.com/raquelima.ux",
   },
 ];
 
