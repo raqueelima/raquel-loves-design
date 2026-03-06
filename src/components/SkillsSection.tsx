@@ -1,8 +1,8 @@
 const skills = [
-  { name: "UX Research", emoji: "🔍" },
+  { name: "Pesquisa UX", emoji: "🔍" },
   { name: "Wireframing", emoji: "✏️" },
-  { name: "Prototyping", emoji: "🧩" },
-  { name: "UI Design", emoji: "🎨" },
+  { name: "Prototipação", emoji: "🧩" },
+  { name: "Design de UI", emoji: "🎨" },
   { name: "Figma", emoji: "💜" },
   { name: "Design Systems", emoji: "📐" },
   { name: "HTML & CSS", emoji: "🌐" },
@@ -13,9 +13,9 @@ const SkillsSection = () => {
     <section id="skills" className="py-24 gradient-lilac-pink">
       <div className="container mx-auto px-6">
         <div className="text-center mb-14">
-          <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Skills</p>
+          <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Habilidades</p>
           <h2 className="font-display text-3xl md:text-4xl font-bold">
-            What I do best
+            O que eu faço de melhor
           </h2>
         </div>
 
