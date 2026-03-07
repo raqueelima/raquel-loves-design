@@ -1,7 +1,14 @@
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+
 const AboutSection = () => {
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section id="about" className="py-24 relative">
-      <div className="container mx-auto px-6 max-w-3xl text-center">
+      <div
+        ref={ref}
+        className={`container mx-auto px-6 max-w-3xl text-center scroll-hidden ${isVisible ? "scroll-visible" : ""}`}
+      >
         <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Sobre Mim</p>
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-8">
           Prazer em conhecê-lo! ✨
@@ -13,7 +20,7 @@ const AboutSection = () => {
           Estou sempre aprendendo sobre usabilidade, acessibilidade e design systems para criar 
           interfaces que realmente se conectem com os usuários.
         </p>
-        <div className="mt-10 w-20 h-1 rounded-full bg-gradient-to-r from-secondary to-accent mx-auto" />
+        <div className="mt-10 w-24 mx-auto gradient-divider rounded-full" />
       </div>
     </section>
   );
