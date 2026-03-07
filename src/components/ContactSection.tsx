@@ -1,4 +1,5 @@
 import { Mail, Linkedin, Instagram } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const contacts = [
   {
@@ -6,25 +7,33 @@ const contacts = [
     label: "E-mail",
     value: "raqueelima1@gmail.com",
     href: "mailto:raqueelima1@gmail.com",
+    ariaLabel: "Enviar e-mail para Raquel Lima",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
     value: "/in/raquel-lima",
     href: "https://www.linkedin.com/in/raquel-lima-a72046269/",
+    ariaLabel: "Perfil do LinkedIn de Raquel Lima",
   },
   {
     icon: Instagram,
     label: "Instagram",
     value: "@raquelima.ux",
     href: "https://instagram.com/raquelima.ux",
+    ariaLabel: "Perfil do Instagram de Raquel Lima",
   },
 ];
 
 const ContactSection = () => {
+  const { ref, isVisible } = useScrollAnimation();
+
   return (
     <section id="contact" className="py-24 gradient-lilac-pink">
-      <div className="container mx-auto px-6 max-w-2xl text-center">
+      <div
+        ref={ref}
+        className={`container mx-auto px-6 max-w-2xl text-center scroll-hidden ${isVisible ? "scroll-visible" : ""}`}
+      >
         <p className="font-body text-sm tracking-[0.2em] uppercase text-accent mb-3">Contato</p>
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
           Vamos trabalhar juntos 💌
@@ -40,9 +49,10 @@ const ContactSection = () => {
               href={contact.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-4 border border-border/50 shadow-sm hover:shadow-md hover:scale-105 transition-all duration-300 w-full sm:w-auto"
+              aria-label={contact.ariaLabel}
+              className="flex items-center gap-3 bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-4 border border-border/50 shadow-sm card-hover w-full sm:w-auto"
             >
-              <contact.icon size={20} className="text-accent" />
+              <contact.icon size={20} className="text-accent" aria-hidden="true" />
               <div className="text-left">
                 <p className="font-body text-xs text-muted-foreground">{contact.label}</p>
                 <p className="font-body text-sm font-medium text-foreground">{contact.value}</p>
