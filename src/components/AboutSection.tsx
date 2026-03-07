@@ -13,13 +13,17 @@ const AboutSection = () => {
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-8">
           Prazer em conhecê-lo! ✨
         </h2>
-        <p className="font-body text-base md:text-lg leading-relaxed text-muted-foreground">
-          Sou a Raquel, estudante de Sistemas de Informação com uma grande paixão por Design UX/UI. 
-          Acredito que um bom design vai além da estética — é sobre entender pessoas, 
-          resolver problemas reais e criar experiências digitais que sejam intuitivas e encantadoras. 
-          Estou sempre aprendendo sobre usabilidade, acessibilidade e design systems para criar 
-          interfaces que realmente se conectem com os usuários.
-        </p>
+        <div className="space-y-4">
+          <p className="font-body text-base md:text-lg leading-relaxed text-muted-foreground">
+            Sou estudante de Sistemas de Informação e UX/UI Designer em formação, apaixonada por criar interfaces intuitivas, acessíveis e visualmente agradáveis.
+          </p>
+          <p className="font-body text-base md:text-lg leading-relaxed text-muted-foreground">
+            Tenho interesse em transformar ideias em experiências digitais funcionais e bem estruturadas, sempre priorizando usabilidade, clareza e estética.
+          </p>
+          <p className="font-body text-base md:text-lg leading-relaxed text-muted-foreground">
+            Atualmente resido em Feira de Santana – Bahia, e busco constantemente evoluir minhas habilidades em design de interfaces e experiência do usuário.
+          </p>
+        </div>
         <div className="mt-10 w-24 mx-auto gradient-divider rounded-full" />
       </div>
     </section>
