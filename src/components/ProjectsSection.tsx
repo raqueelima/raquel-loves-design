@@ -71,7 +71,7 @@ const ProjectsSection = () => {
                   className="px-6 py-2.5 rounded-full bg-muted text-foreground font-body text-sm font-medium btn-glow hover:bg-secondary hover:text-secondary-foreground"
                   aria-label={`Ver estudo de caso: ${project.title}`}
                 >
-                  Ver Case Study
+                  Ver Projeto
                 </button>
               </div>
             </div>
