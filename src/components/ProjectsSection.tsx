@@ -1,14 +1,14 @@
-import project1 from "@/assets/project-1.jpg";
+import portmedicos from "@/assets/portifolios-medicos.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const projects = [
   {
-    title: "Redesign de App Mobile",
-    description: "Um redesign completo de um aplicativo mobile focado em melhorar a usabilidade e criar um fluxo de navegação mais intuitivo.",
-    image: project1,
-    alt: "Telas de redesign de aplicativo mobile mostrando o novo fluxo de navegação",
+    title: "Portifólios Médicos",
+    description: "Website institucional focado em experiência do usuário e conversão.",
+    image: portmedicos,
+    alt: "Telas de contato, integrados ao whatsapp e instagram. Além de estar conectado ao google sites e google maps.",
   },
   {
     title: "Conceito de Dashboard UI",
