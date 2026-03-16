@@ -1,4 +1,4 @@
-import portmedicos from "@/assets/portifolios-medicos.jpg";
+import portmedicos from "@/assets/portifolios-medicos.png";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
