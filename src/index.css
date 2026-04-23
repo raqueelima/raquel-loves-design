@@ -6,42 +6,43 @@
 
 @layer base {
   :root {
-    --background: 30 20% 98%;
-    --foreground: 0 0% 6%;
+    /* Default = dark luxe (matches reference) */
+    --background: 0 0% 4%;
+    --foreground: 30 20% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 6%;
+    --card: 0 0% 7%;
+    --card-foreground: 30 20% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 6%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 30 20% 96%;
 
-    --primary: 0 0% 6%;
-    --primary-foreground: 30 20% 98%;
+    --primary: 30 20% 96%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 268 100% 82%;
-    --secondary-foreground: 0 0% 6%;
+    --secondary: 268 80% 75%;
+    --secondary-foreground: 0 0% 4%;
 
-    --muted: 30 15% 94%;
-    --muted-foreground: 0 0% 35%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 30 8% 60%;
 
-    --accent: 330 100% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 268 90% 78%;
+    --accent-foreground: 0 0% 4%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 30 10% 88%;
-    --input: 30 10% 88%;
-    --ring: 330 100% 60%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 268 90% 78%;
 
     --radius: 0.5rem;
 
-    --lilac: 268 100% 82%;
-    --pink: 330 100% 60%;
-    --lilac-soft: 270 60% 95%;
-    --pink-soft: 330 60% 96%;
-    --ink: 0 0% 6%;
-    --paper: 30 25% 97%;
+    --lilac: 268 90% 78%;
+    --pink: 330 95% 70%;
+    --lilac-soft: 270 30% 14%;
+    --pink-soft: 330 30% 14%;
+    --ink: 0 0% 4%;
+    --paper: 0 0% 4%;
 
     --font-display: 'Fraunces', serif;
     --font-body: 'Inter Tight', sans-serif;
@@ -57,40 +58,30 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  .dark {
-    --background: 0 0% 5%;
-    --foreground: 30 20% 96%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 30 20% 96%;
-
-    --popover: 0 0% 8%;
-    --popover-foreground: 30 20% 96%;
-
-    --primary: 30 20% 96%;
-    --primary-foreground: 0 0% 5%;
-
-    --secondary: 268 80% 70%;
-    --secondary-foreground: 0 0% 5%;
-
-    --muted: 0 0% 12%;
-    --muted-foreground: 30 10% 65%;
-
-    --accent: 330 100% 65%;
+  .light {
+    --background: 30 20% 98%;
+    --foreground: 0 0% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6%;
+    --primary: 0 0% 6%;
+    --primary-foreground: 30 20% 98%;
+    --secondary: 268 100% 82%;
+    --secondary-foreground: 0 0% 6%;
+    --muted: 30 15% 94%;
+    --muted-foreground: 0 0% 35%;
+    --accent: 268 70% 55%;
     --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 330 100% 65%;
-
-    --lilac: 268 100% 82%;
-    --pink: 330 100% 65%;
-    --lilac-soft: 270 30% 14%;
-    --pink-soft: 330 30% 14%;
-    --paper: 0 0% 5%;
+    --border: 30 10% 88%;
+    --input: 30 10% 88%;
+    --ring: 268 70% 55%;
+    --lilac: 268 70% 55%;
+    --pink: 330 90% 55%;
+    --lilac-soft: 270 60% 95%;
+    --pink-soft: 330 60% 96%;
+    --ink: 0 0% 6%;
+    --paper: 30 25% 97%;
   }
 }
 
@@ -167,9 +158,24 @@
 
   .noise-bg {
     background-image: 
-      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(var(--pink) / 0.08), transparent),
-      radial-gradient(ellipse 60% 40% at 100% 50%, hsl(var(--lilac) / 0.1), transparent),
-      radial-gradient(ellipse 60% 40% at 0% 100%, hsl(var(--pink) / 0.06), transparent);
+      radial-gradient(ellipse 70% 45% at 80% 0%, hsl(var(--lilac) / 0.10), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 0% 90%, hsl(var(--pink) / 0.07), transparent 60%);
+  }
+
+  .watermark-num {
+    position: absolute;
+    font-family: var(--font-display);
+    font-weight: 300;
+    color: hsl(var(--foreground) / 0.04);
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, hsl(var(--border)) 30%, hsl(var(--border)) 70%, transparent);
+    height: 1px;
   }
 
   .grain::after {
