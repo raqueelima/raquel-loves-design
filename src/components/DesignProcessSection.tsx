@@ -1,52 +1,57 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const steps = [
-  { num: "01", title: "Pesquisa", desc: "Entender o problema, o contexto e os usuários por trás dele." },
-  { num: "02", title: "Wireframes", desc: "Esboçar estrutura, fluxos e hierarquia da informação." },
-  { num: "03", title: "UI Design", desc: "Construir a interface visual com identidade e clareza." },
-  { num: "04", title: "Prototipação", desc: "Dar vida ao design com interatividade e movimento." },
-  { num: "05", title: "Testes", desc: "Validar com usuários reais e iterar com base em dados." },
+  { num: "1", title: "Descoberta", subtitle: "Research & Strategy", desc: "Antes de qualquer traço, mergulho no problema. Entrevistas com usuários, análise competitiva e mapeamento do contexto — porque soluções sólidas nascem de perguntas certas." },
+  { num: "2", title: "Estrutura", subtitle: "Information Architecture", desc: "Wireframes e fluxos que traduzem a lógica em forma. A arquitetura da informação como espinha dorsal de toda experiência — clara, hierárquica, intencional." },
+  { num: "3", title: "Expressão", subtitle: "Visual Design", desc: "Cor, tipografia, espaço e movimento a serviço da mensagem. Cada decisão visual tem razão de ser — estética não como enfeite, mas como comunicação." },
+  { num: "4", title: "Vida", subtitle: "Prototyping & Interaction", desc: "Protótipos que respiram. Interações que guiam, feedbacks que confirmam. A interface ganha movimento e o design torna-se real — testável, iterável, vivo." },
+  { num: "5", title: "Refinamento", subtitle: "Testing & Iteration", desc: "Testes com usuários reais revelam o que a tela não mostra. Cada insight é um dado, cada ajuste é melhoria. Iterar não é falhar — é afinar." },
 ];
 
 const DesignProcessSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="process" className="relative py-32 md:py-40 bg-foreground text-background overflow-hidden">
-      <div className="absolute inset-0 noise-bg opacity-30 pointer-events-none" />
-
-      <div ref={ref} className="max-w-editorial mx-auto px-6 md:px-16 relative z-10">
-        {/* Header */}
-        <div className={`flex items-baseline gap-6 mb-16 md:mb-24 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-pink">(04)</span>
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-background/50">Processo</span>
-          <div className="flex-1 h-px bg-background/20" />
+    <section id="process" className="relative py-32 md:py-40 overflow-hidden">
+      <div ref={ref} className="max-w-editorial mx-auto px-6 md:px-16">
+        <div className={`flex items-baseline gap-6 mb-16 md:mb-20 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">04 / Processo</span>
+          <div className="flex-1 h-px bg-border" />
         </div>
 
         <div className={`max-w-3xl mb-20 md:mb-28 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "150ms" : "0ms" }}>
-          <h2 className="display-tight text-4xl md:text-5xl lg:text-7xl">
-            Cinco etapas para um<br />
-            <span className="display-italic gradient-text">design memorável</span>.
+          <p className="label-eyebrow mb-4 text-accent">Processo criativo</p>
+          <h2 className="display-tight text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95]">
+            Método que<br />
+            <span className="display-italic">transforma.</span>
           </h2>
         </div>
 
-        {/* Numbered list */}
-        <div>
+        {/* Editorial step list */}
+        <div className="md:pl-8">
           {steps.map((step, i) => (
             <div
               key={step.num}
-              className={`group grid md:grid-cols-12 gap-6 py-10 md:py-12 border-t border-background/15 last:border-b scroll-hidden-card ${isVisible ? "scroll-visible-card" : ""}`}
+              className={`group relative grid md:grid-cols-12 gap-6 py-10 md:py-12 border-b border-border first:border-t scroll-hidden-card ${isVisible ? "scroll-visible-card" : ""}`}
               style={{ transitionDelay: isVisible ? `${i * 120}ms` : "0ms" }}
             >
-              <div className="md:col-span-2 font-mono text-xs uppercase tracking-[0.2em] text-background/50">
-                Etapa {step.num}
+              {/* Number with circle */}
+              <div className="md:col-span-1 flex items-start">
+                <span className="w-9 h-9 rounded-full border border-border flex items-center justify-center font-mono text-xs text-muted-foreground group-hover:border-accent group-hover:text-accent transition-all">
+                  {step.num}
+                </span>
               </div>
-              <div className="md:col-span-5">
-                <h3 className="font-display text-3xl md:text-5xl font-light group-hover:display-italic group-hover:text-pink transition-all duration-500">
+              {/* Title */}
+              <div className="md:col-span-4 md:border-l md:border-border md:pl-6">
+                <h3 className="font-display text-3xl md:text-4xl font-light leading-tight">
                   {step.title}
                 </h3>
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mt-2">
+                  {step.subtitle}
+                </p>
               </div>
-              <div className="md:col-span-5 font-body text-base md:text-lg text-background/70 leading-relaxed flex items-center">
+              {/* Description */}
+              <div className="md:col-span-7 font-body text-sm md:text-base text-muted-foreground leading-relaxed">
                 {step.desc}
               </div>
             </div>

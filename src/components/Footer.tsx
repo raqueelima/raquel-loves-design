@@ -3,32 +3,33 @@ import { ArrowUp } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="relative border-t border-border py-12 md:py-16">
+    <footer className="relative border-t border-border py-10 md:py-14">
       <div className="max-w-editorial mx-auto px-6 md:px-16">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
-            <img src={logo} alt="Logo Raquel Lima" className="w-10 h-10" />
-            <div>
-              <p className="font-display text-xl">Raquel Lima</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                UX/UI Designer · Brasil
+            <span className="w-9 h-9 rounded-md border border-border flex items-center justify-center">
+              <img src={logo} alt="Logo Raquel Lima" className="w-5 h-5" />
+            </span>
+            <div className="flex items-baseline gap-3">
+              <p className="font-display text-base">Raquel Lima</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                UX/UI Designer
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col md:items-end gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            <p>© 2026 — Todos os direitos reservados</p>
-            <p>Feito com ✦ em Feira de Santana, BA</p>
-          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            © 2026 — Feito com precisão
+          </p>
 
           <a
             href="#"
             aria-label="Voltar ao topo"
-            className="group flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] hover:text-accent transition-colors"
+            className="group flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] hover:text-accent transition-colors"
           >
-            Voltar ao topo
+            Topo
             <span className="w-8 h-8 rounded-full border border-border flex items-center justify-center group-hover:border-accent group-hover:-translate-y-1 transition-all">
-              <ArrowUp size={14} />
+              <ArrowUp size={12} />
             </span>
           </a>
         </div>
