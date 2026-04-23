@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -44,8 +44,8 @@
     --ink: 0 0% 4%;
     --paper: 0 0% 4%;
 
-    --font-display: 'Fraunces', serif;
-    --font-body: 'Inter Tight', sans-serif;
+    --font-display: 'Bodoni Moda', serif;
+    --font-body: 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
 
     --sidebar-background: 0 0% 98%;
@@ -125,14 +125,15 @@
   .display-italic {
     font-family: var(--font-display);
     font-style: italic;
-    font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+    font-variation-settings: "opsz" 96;
   }
 
   .display-tight {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 144;
-    letter-spacing: -0.04em;
-    line-height: 0.92;
+    font-variation-settings: "opsz" 96;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    font-weight: 500;
   }
 
   .label-eyebrow {
