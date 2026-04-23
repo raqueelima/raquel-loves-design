@@ -1,9 +1,13 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import portrait from "@/assets/raquel-portrait.jpg";
 
-const skills = [
-  "Pesquisa UX", "Wireframing", "Prototipação", "UI Design",
-  "Figma", "Design Systems", "HTML & CSS", "Acessibilidade",
+const stats = [
+  { value: "15+", label: "Projetos\nestudados" },
+  { value: "03", label: "Anos\nde estudo" },
+  { value: "100%", label: "Centrada\nno usuário" },
 ];
+
+const skills = ["UX Research", "UI Design", "Prototipação", "Wireframes", "Design Systems", "Acessibilidade"];
 
 const AboutSection = () => {
   const { ref, isVisible } = useScrollAnimation();
@@ -11,64 +15,74 @@ const AboutSection = () => {
   return (
     <section id="about" className="relative py-32 md:py-40 overflow-hidden">
       <div ref={ref} className="max-w-editorial mx-auto px-6 md:px-16">
-        {/* Section header */}
-        <div className={`flex items-baseline gap-6 mb-16 md:mb-24 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
-          <span className="font-mono text-xs uppercase tracking-[0.25em] text-accent">(01)</span>
-          <span className="label-eyebrow">Sobre</span>
+        <div className={`flex items-baseline gap-6 mb-16 md:mb-20 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">02 / Sobre mim</span>
           <div className="flex-1 h-px bg-border" />
         </div>
 
-        {/* Asymmetric grid */}
-        <div className="grid md:grid-cols-12 gap-8 md:gap-12">
-          <div className={`md:col-span-5 md:sticky md:top-32 md:self-start scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
-            <h2 className="display-tight text-4xl md:text-5xl lg:text-6xl mb-6">
-              Design com<br />
-              <span className="display-italic gradient-text">propósito</span> &<br />
-              precisão.
-            </h2>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Feira de Santana — Bahia, BR
-            </p>
-          </div>
+        {/* Big editorial headline */}
+        <div className={`max-w-5xl mb-20 md:mb-28 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "100ms" : "0ms" }}>
+          <h2 className="display-tight text-5xl md:text-7xl lg:text-[6.5rem] font-light leading-[0.95]">
+            Design como linguagem,<br />
+            <span className="display-italic">não como ferramenta.</span>
+          </h2>
+        </div>
 
-          <div className={`md:col-span-6 md:col-start-7 space-y-8 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "200ms" : "0ms" }}>
-            <p className="font-body text-lg md:text-xl leading-relaxed text-foreground/80">
-              Sou estudante de <span className="display-italic text-foreground">Sistemas de Informação</span> e UX/UI Designer em formação, apaixonada por criar interfaces intuitivas, acessíveis e visualmente agradáveis.
-            </p>
-            <p className="font-body text-base md:text-lg leading-relaxed text-muted-foreground">
-              Transformo ideias em experiências digitais funcionais e bem estruturadas, sempre priorizando usabilidade, clareza e estética. Acredito que um bom design é invisível — ele guia, conforta e encanta sem precisar gritar.
-            </p>
-
-            {/* Stats row */}
-            <div className="grid grid-cols-3 gap-6 pt-8 border-t border-border">
-              <div>
-                <div className="font-display text-3xl md:text-4xl mb-1">+15</div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Projetos<br />estudados</div>
-              </div>
-              <div>
-                <div className="font-display text-3xl md:text-4xl mb-1">100<span className="text-accent">%</span></div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Foco em<br />usabilidade</div>
-              </div>
-              <div>
-                <div className="font-display text-3xl md:text-4xl mb-1 display-italic gradient-text">∞</div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Curiosidade<br />ativa</div>
-              </div>
+        {/* 3-column editorial layout: text | photo | stats */}
+        <div className="grid md:grid-cols-12 gap-10 md:gap-12">
+          {/* Text column */}
+          <div className={`md:col-span-4 space-y-6 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
+            <div className="flex items-center gap-3 mb-2">
+              <span className="w-2 h-2 rounded-full border border-accent" aria-hidden="true" />
+              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
             </div>
-
-            {/* Skills tags */}
-            <div className="pt-4">
-              <p className="label-eyebrow mb-4">Ferramentas & Skills</p>
-              <div className="flex flex-wrap gap-2">
+            <p className="font-body text-base md:text-lg text-foreground/85 leading-relaxed">
+              Sou estudante de <span className="display-italic">Sistemas de Informação</span> em Feira de Santana, Bahia — e UX/UI Designer em formação, apaixonada por criar interfaces intuitivas, acessíveis e visualmente agradáveis.
+            </p>
+            <p className="font-body text-base text-muted-foreground leading-relaxed">
+              Transformo ideias em experiências digitais funcionais e bem estruturadas, sempre priorizando usabilidade, clareza e estética. Cada pixel carrega intenção. Cada interação é uma oportunidade de surpreender.
+            </p>
+            <div className="pt-6 border-t border-border">
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
                 {skills.map((s) => (
-                  <span
-                    key={s}
-                    className="px-3 py-1.5 rounded-full border border-border text-sm font-body text-foreground/80 hover:border-accent hover:text-accent transition-colors duration-300"
-                  >
+                  <span key={s} className="font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/60">
                     {s}
                   </span>
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Photo column */}
+          <div className={`md:col-span-4 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "200ms" : "0ms" }}>
+            <div className="relative img-zoom aspect-[4/5] overflow-hidden bg-muted border border-border">
+              <img
+                src={portrait}
+                alt="Retrato de Raquel Lima, UX/UI Designer"
+                className="w-full h-full object-cover"
+                loading="lazy"
+                width={1024}
+                height={1280}
+              />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-background/90 bg-foreground/40 backdrop-blur-md px-3 py-2">
+                <span>Feira de Santana, BA</span>
+                <span>Brasil</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Stats column */}
+          <div className={`md:col-span-3 md:col-start-10 space-y-10 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "300ms" : "0ms" }}>
+            {stats.map((s) => (
+              <div key={s.label} className="border-b border-border pb-6">
+                <div className="font-display text-5xl md:text-6xl font-light leading-none mb-3">
+                  {s.value}
+                </div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground whitespace-pre-line">
+                  {s.label}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

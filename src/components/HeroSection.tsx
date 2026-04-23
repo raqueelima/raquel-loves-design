@@ -3,94 +3,79 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex flex-col justify-end overflow-hidden noise-bg pt-32 pb-16">
-      {/* Background floating shapes */}
-      <div className="absolute top-1/4 right-[5%] w-[28rem] h-[28rem] rounded-full bg-lilac-soft blur-3xl opacity-60 animate-float pointer-events-none" />
-      <div
-        className="absolute bottom-1/4 left-[10%] w-[24rem] h-[24rem] rounded-full bg-pink-soft blur-3xl opacity-50 animate-float pointer-events-none"
-        style={{ animationDelay: "2s" }}
-      />
+      {/* Watermark number 01 */}
+      <span className="watermark-num text-[28rem] md:text-[40rem] right-[-4rem] bottom-[-6rem] hidden md:block">
+        01
+      </span>
 
-      {/* Vertical label left */}
-      <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 items-center gap-3 opacity-0 animate-fade-up" style={{ animationDelay: "0.8s" }}>
-        <span className="vertical-text font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          Portfolio · 2026
-        </span>
-      </div>
-
-      {/* Vertical label right */}
-      <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 items-center opacity-0 animate-fade-up" style={{ animationDelay: "0.8s" }}>
-        <span className="vertical-text font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-          Feira de Santana · BR
-        </span>
-      </div>
+      {/* Tiny decorative circles */}
+      <div className="absolute top-[28%] left-[24%] w-3 h-3 rounded-full border border-accent/60 opacity-0 animate-fade-up" style={{ animationDelay: "0.6s" }} aria-hidden="true" />
+      <div className="absolute top-[31%] left-[34%] w-1.5 h-1.5 rounded-full bg-accent opacity-0 animate-fade-up" style={{ animationDelay: "0.8s" }} aria-hidden="true" />
 
       <div className="max-w-editorial mx-auto px-6 md:px-16 w-full relative z-10">
-        {/* Top meta row */}
-        <div className="flex items-center justify-between mb-12 md:mb-20 opacity-0 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-            </span>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Disponível para projetos
-            </span>
-          </div>
-          <span className="hidden md:block font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            UX/UI Designer
+        {/* Eyebrow row */}
+        <div className="flex items-center gap-6 mb-14 md:mb-20 opacity-0 animate-fade-up" style={{ animationDelay: "0.1s" }}>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-foreground/60">
+            UX / UI Designer
+          </span>
+          <span className="flex-1 h-px bg-border max-w-[10rem]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
+            Sistemas de Informação
           </span>
         </div>
 
         {/* Editorial display heading */}
-        <div className="relative">
-          <h1 className="display-tight text-foreground font-light">
-            <span className="block text-[18vw] md:text-[14vw] lg:text-[11rem] xl:text-[13rem] opacity-0 animate-fade-up" style={{ animationDelay: "0.25s" }}>
+        <div className="grid md:grid-cols-12 gap-8 items-end">
+          <h1 className="md:col-span-9 display-tight text-foreground font-light">
+            <span className="block text-[20vw] md:text-[15vw] lg:text-[13rem] xl:text-[15rem] opacity-0 animate-fade-up" style={{ animationDelay: "0.25s" }}>
               Raquel
             </span>
             <span
-              className="block text-[18vw] md:text-[14vw] lg:text-[11rem] xl:text-[13rem] gradient-text display-italic font-normal opacity-0 animate-fade-up md:pl-[20%]"
+              className="block text-[20vw] md:text-[15vw] lg:text-[13rem] xl:text-[15rem] opacity-0 animate-fade-up"
               style={{ animationDelay: "0.4s" }}
             >
               Lima
+              <sup className="display-italic text-accent text-[2rem] md:text-[3rem] align-super ml-3">®</sup>
             </span>
           </h1>
-        </div>
 
-        {/* Subtitle row */}
-        <div className="grid md:grid-cols-12 gap-6 md:gap-8 mt-12 md:mt-16 items-end">
-          <div className="md:col-span-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.6s" }}>
-            <div className="h-px w-12 bg-foreground mb-4" />
-            <p className="font-body text-base md:text-lg text-foreground/80 leading-relaxed">
-              UX/UI Designer em formação criando experiências digitais{" "}
+          {/* Side description block (right column) */}
+          <div className="md:col-span-3 opacity-0 animate-fade-up flex flex-col gap-6" style={{ animationDelay: "0.6s" }}>
+            <div className="h-px w-12 bg-foreground/40" />
+            <p className="font-body text-sm md:text-base text-foreground/70 leading-relaxed">
+              Transformando ideias em experiências digitais{" "}
               <span className="display-italic text-foreground">intuitivas</span>,{" "}
-              <span className="display-italic text-foreground">acessíveis</span> e{" "}
-              <span className="display-italic text-foreground">memoráveis</span>.
+              <span className="display-italic text-foreground">acessíveis</span> e visualmente sofisticadas.
             </p>
-          </div>
-
-          <div className="md:col-span-4 md:col-start-9 flex flex-col gap-3 opacity-0 animate-fade-up" style={{ animationDelay: "0.75s" }}>
-            <a href="#projects" className="btn-primary group">
-              <span>Ver Projetos</span>
-              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a href="#contact" className="btn-ghost">
-              Iniciar conversa
-            </a>
+            <div className="flex items-center gap-5 mt-2">
+              <a href="/projetos" className="link-underline font-mono text-[11px] uppercase tracking-[0.3em] text-foreground">
+                Ver projetos
+              </a>
+              <span className="w-8 h-px bg-border" />
+              <a href="#contact" className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground hover:text-accent transition-colors">
+                Contato
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Scroll indicator + meta footer */}
-        <div className="flex items-end justify-between mt-20 md:mt-32 opacity-0 animate-fade-up" style={{ animationDelay: "1s" }}>
+        {/* Lower meta row */}
+        <div className="flex items-end justify-between mt-16 md:mt-24 opacity-0 animate-fade-up" style={{ animationDelay: "0.9s" }}>
           <a href="#about" className="flex items-center gap-3 group">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground group-hover:text-foreground transition-colors">
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-foreground transition-colors">
               Role para descobrir
             </span>
             <ArrowDown size={14} className="text-accent animate-scroll-bounce" />
           </a>
-          <div className="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            <span>(01) Sistemas de Informação</span>
-            <span className="w-1 h-1 rounded-full bg-muted-foreground/40" />
-            <span>(02) Design de Interfaces</span>
+          <div className="hidden md:flex items-center gap-3">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+              Disponível para projetos · 2026
+            </span>
           </div>
         </div>
       </div>
