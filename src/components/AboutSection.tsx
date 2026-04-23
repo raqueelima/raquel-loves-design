@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import portrait from "@/assets/raquel-portrait.jpg";
 
@@ -11,6 +12,21 @@ const skills = ["UX Research", "UI Design", "Prototipação", "Wireframes", "Des
 
 const AboutSection = () => {
   const { ref, isVisible } = useScrollAnimation();
+  const photoRef = useRef<HTMLDivElement>(null);
+  const [parallax, setParallax] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (!photoRef.current) return;
+      const rect = photoRef.current.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const offset = (window.innerHeight / 2 - center) * 0.06;
+      setParallax(offset);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <section id="about" className="relative py-32 md:py-40 overflow-hidden">
@@ -55,18 +71,25 @@ const AboutSection = () => {
 
           {/* Photo column */}
           <div className={`md:col-span-4 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "200ms" : "0ms" }}>
-            <div className="relative img-zoom aspect-[4/5] overflow-hidden bg-muted border border-border">
+            <div ref={photoRef} className="relative img-zoom aspect-[4/5] overflow-hidden bg-muted border border-border rounded-2xl md:rounded-[2rem] shadow-[0_30px_80px_-30px_hsl(var(--accent)/0.35)]">
               <img
                 src={portrait}
-                alt="Retrato de Raquel Lima, UX/UI Designer"
-                className="w-full h-full object-cover"
+                alt="Retrato de Raquel Lima, UX/UI Designer, sorrindo levemente"
+                className="w-full h-[112%] object-cover object-center will-change-transform"
                 loading="lazy"
                 width={1024}
                 height={1280}
+                style={{ transform: `translate3d(0, ${parallax}px, 0)` }}
               />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-background/90 bg-foreground/40 backdrop-blur-md px-3 py-2">
+              {/* Soft gradient overlay */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
+              {/* Corner tag */}
+              <div className="absolute top-4 left-4 font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/90 bg-background/40 backdrop-blur-md px-3 py-1.5 rounded-full border border-foreground/10">
+                Raquel · 2026
+              </div>
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-foreground/90 bg-background/40 backdrop-blur-md px-3 py-2 rounded-full border border-foreground/10">
                 <span>Feira de Santana, BA</span>
-                <span>Brasil</span>
+                <span className="text-accent">●</span>
               </div>
             </div>
           </div>
