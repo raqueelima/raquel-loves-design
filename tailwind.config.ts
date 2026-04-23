@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Fraunces'", "serif"],
-        body: ["'Inter Tight'", "sans-serif"],
+        display: ["'Bodoni Moda'", "serif"],
+        body: ["'Inter'", "sans-serif"],
         mono: ["'JetBrains Mono'", "monospace"],
       },
       colors: {
