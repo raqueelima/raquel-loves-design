@@ -10,16 +10,16 @@ const Footer = () => {
             <span className="w-9 h-9 rounded-md border border-border flex items-center justify-center">
               <img src={logo} alt="Logo Raquel Lima" className="w-5 h-5" />
             </span>
-            <div className="flex items-baseline gap-3">
+            <div className="flex flex-wrap items-baseline gap-3">
               <p className="font-display text-base">Raquel Lima</p>
               <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-                UX/UI Designer
+                Tecnologia & Soluções Digitais
               </p>
             </div>
           </div>
 
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            © 2026 — Feito com precisão
+            © {new Date().getFullYear()} — Feito com precisão
           </p>
 
           <a

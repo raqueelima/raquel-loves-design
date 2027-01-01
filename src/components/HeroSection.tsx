@@ -1,86 +1,37 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
+import { Magnetic } from "./StudioElements";
 
-const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex flex-col justify-end overflow-hidden noise-bg pt-32 pb-16">
-      {/* Watermark number 01 */}
-      <span className="watermark-num text-[28rem] md:text-[40rem] right-[-4rem] bottom-[-6rem] hidden md:block">
-        01
-      </span>
-
-      {/* Tiny decorative circles */}
-      <div className="absolute top-[28%] left-[24%] w-3 h-3 rounded-full border border-accent/60 opacity-0 animate-fade-up" style={{ animationDelay: "0.6s" }} aria-hidden="true" />
-      <div className="absolute top-[31%] left-[34%] w-1.5 h-1.5 rounded-full bg-accent opacity-0 animate-fade-up" style={{ animationDelay: "0.8s" }} aria-hidden="true" />
-
-      <div className="max-w-editorial mx-auto px-6 md:px-16 w-full relative z-10">
-        {/* Eyebrow row */}
-        <div className="flex items-center gap-6 mb-14 md:mb-20 opacity-0 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-foreground/60">
-            UX / UI Designer
-          </span>
-          <span className="flex-1 h-px bg-border max-w-[10rem]" />
-          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
-            Sistemas de Informação
-          </span>
-        </div>
-
-        {/* Editorial display heading */}
-        <div className="grid md:grid-cols-12 gap-8 items-end">
-          <h1 className="md:col-span-9 display-tight text-foreground font-light">
-            <span className="block text-[20vw] md:text-[15vw] lg:text-[13rem] xl:text-[15rem] opacity-0 animate-fade-up" style={{ animationDelay: "0.25s" }}>
-              Raquel
-            </span>
-            <span
-              className="block text-[20vw] md:text-[15vw] lg:text-[13rem] xl:text-[15rem] opacity-0 animate-fade-up"
-              style={{ animationDelay: "0.4s" }}
-            >
-              Lima
-              <sup className="display-italic text-accent text-[2rem] md:text-[3rem] align-super ml-3">®</sup>
-            </span>
+export default function HeroSection() {
+  const reduced = useReducedMotion();
+  const enter = (delay: number) => ({ initial: reduced ? false as const : { opacity: 0, y: 35 }, animate: { opacity: 1, y: 0 }, transition: { duration: 1, delay, ease: [0.22, 1, 0.36, 1] as [number,number,number,number] } });
+  return <section className="studio-hero" onPointerMove={e => { if(e.pointerType !== 'mouse' || reduced) return; const r=e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--cursor-x',`${e.clientX-r.left}px`); e.currentTarget.style.setProperty('--cursor-y',`${e.clientY-r.top}px`); }}>
+    <div className="hero-light" aria-hidden="true" />
+    <div className="editorial-wrap hero-inner">
+      <motion.div className="hero-topline" {...enter(0.1)}><span>RAQUEL LIMA <span className="text-accent">/</span> TECNOLOGIA & SOLUÇÕES DIGITAIS</span><span className="hidden md:block">CRIATIVIDADE ENCONTRA TECNOLOGIA</span></motion.div>
+      <div className="hero-composition">
+        <div className="hero-copy">
+          <motion.p className="hero-kicker" {...enter(0.15)}><span className="status-dot" /> Independente. Criativa. Digital.</motion.p>
+          <h1 className="hero-headline">
+            <motion.span {...enter(0.25)}>Ideias que se</motion.span>
+            <motion.span {...enter(0.4)}><em>transformam</em></motion.span>
+            <motion.span className="hero-lastline" {...enter(0.55)}>em soluções<span className="hero-star" aria-hidden="true">✳</span></motion.span>
+            <motion.span className="text-accent" {...enter(0.7)}>digitais.</motion.span>
           </h1>
-
-          {/* Side description block (right column) */}
-          <div className="md:col-span-3 opacity-0 animate-fade-up flex flex-col gap-6" style={{ animationDelay: "0.6s" }}>
-            <div className="h-px w-12 bg-foreground/40" />
-            <p className="font-body text-sm md:text-base text-foreground/70 leading-relaxed">
-              Transformando ideias em experiências digitais{" "}
-              <span className="display-italic text-foreground">intuitivas</span>,{" "}
-              <span className="display-italic text-foreground">acessíveis</span> e visualmente sofisticadas.
-            </p>
-            <div className="flex items-center gap-5 mt-2">
-              <a href="/projetos" className="link-underline font-mono text-[11px] uppercase tracking-[0.3em] text-foreground">
-                Ver projetos
-              </a>
-              <span className="w-8 h-px bg-border" />
-              <a href="#contact" className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted-foreground hover:text-accent transition-colors">
-                Contato
-              </a>
-            </div>
-          </div>
         </div>
-
-        {/* Lower meta row */}
-        <div className="flex items-end justify-between mt-16 md:mt-24 opacity-0 animate-fade-up" style={{ animationDelay: "0.9s" }}>
-          <a href="#about" className="flex items-center gap-3 group">
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground group-hover:text-foreground transition-colors">
-              Role para descobrir
-            </span>
-            <ArrowDown size={14} className="text-accent animate-scroll-bounce" />
-          </a>
-          <div className="hidden md:flex items-center gap-3">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              Disponível para projetos · 2026
-            </span>
-          </div>
-        </div>
+        <motion.div className="hero-art" aria-hidden="true" {...enter(0.35)}>
+          <div className="orbit-shell"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" /><div className="orbit-core" /><span className="orbit-cross">+</span></div>
+          <span className="art-caption art-caption-top">[ CONEXÕES QUE CRIAM POSSIBILIDADES ]</span>
+          <span className="art-caption art-caption-bottom">HUMANO + DIGITAL <span>↗</span></span>
+          <span className="art-coordinate">12°15′ S · 38°57′ O</span>
+        </motion.div>
       </div>
-    </section>
-  );
-};
-
-export default HeroSection;
+      <motion.div className="hero-bottom" {...enter(0.8)}>
+        <a href="#about" className="hero-scroll"><ArrowDown size={18} /><span>Explore o próximo<br />capítulo</span></a>
+        <div className="hero-description"><p>Desenvolvimento de sites, automações inteligentes e experiências digitais que ajudam negócios a crescer, se destacar e conquistar mais clientes.</p><div className="hero-actions"><Magnetic><a href="#contact" className="studio-button">Vamos tirar sua ideia do papel <ArrowUpRight size={17} /></a></Magnetic><Link to="/projetos" className="studio-link">Conheça meus projetos <ArrowUpRight size={16} /></Link></div></div>
+      </motion.div>
+      <div className="hero-footnote"><span>DESIGN COM INTENÇÃO. TECNOLOGIA COM PROPÓSITO.</span><span>FEIRA DE SANTANA, BAHIA · BRASIL</span></div>
+    </div>
+  </section>;
+}

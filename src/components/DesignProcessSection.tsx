@@ -1,21 +1,21 @@
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const steps = [
-  { num: "1", title: "Descoberta", subtitle: "Research & Strategy", desc: "Antes de qualquer traço, mergulho no problema. Entrevistas com usuários, análise competitiva e mapeamento do contexto — porque soluções sólidas nascem de perguntas certas." },
-  { num: "2", title: "Estrutura", subtitle: "Information Architecture", desc: "Wireframes e fluxos que traduzem a lógica em forma. A arquitetura da informação como espinha dorsal de toda experiência — clara, hierárquica, intencional." },
-  { num: "3", title: "Expressão", subtitle: "Visual Design", desc: "Cor, tipografia, espaço e movimento a serviço da mensagem. Cada decisão visual tem razão de ser — estética não como enfeite, mas como comunicação." },
-  { num: "4", title: "Vida", subtitle: "Prototyping & Interaction", desc: "Protótipos que respiram. Interações que guiam, feedbacks que confirmam. A interface ganha movimento e o design torna-se real — testável, iterável, vivo." },
-  { num: "5", title: "Refinamento", subtitle: "Testing & Iteration", desc: "Testes com usuários reais revelam o que a tela não mostra. Cada insight é um dado, cada ajuste é melhoria. Iterar não é falhar — é afinar." },
+  { num: "1", title: "Descoberta", subtitle: "Pesquisa e estratégia", desc: "Antes de qualquer traço, mergulho no problema. Entrevistas com usuários, análise competitiva e mapeamento do contexto — porque soluções sólidas nascem de perguntas certas." },
+  { num: "2", title: "Estrutura", subtitle: "Arquitetura da informação", desc: "Wireframes e fluxos que traduzem a lógica em forma. A arquitetura da informação como espinha dorsal de toda experiência — clara, hierárquica, intencional." },
+  { num: "3", title: "Expressão", subtitle: "Design de interfaces", desc: "Cor, tipografia, espaço e movimento a serviço da mensagem. Cada decisão visual tem razão de ser — estética não como enfeite, mas como comunicação." },
+  { num: "4", title: "Vida", subtitle: "Prototipação e interação", desc: "Protótipos que respiram. Interações que guiam, feedbacks que confirmam. A interface ganha movimento e o design torna-se real — testável, iterável, vivo." },
+  { num: "5", title: "Refinamento", subtitle: "Testes e refinamento", desc: "Testes com usuários reais revelam o que a tela não mostra. Cada insight é um dado, cada ajuste é melhoria. Iterar não é falhar — é afinar." },
 ];
 
 const DesignProcessSection = () => {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="process" className="relative py-32 md:py-40 overflow-hidden">
+    <section id="process" className="relative py-24 md:py-32 overflow-hidden">
       <div ref={ref} className="max-w-editorial mx-auto px-6 md:px-16">
         <div className={`flex items-baseline gap-6 mb-16 md:mb-20 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">04 / Processo</span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">05 / Processo</span>
           <div className="flex-1 h-px bg-border" />
         </div>
 
