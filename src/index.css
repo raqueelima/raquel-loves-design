@@ -97,6 +97,25 @@
   }
   h1, h2, h3 { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 380; text-wrap: balance; }
   p { text-wrap: pretty; }
+  /* Barra de rolagem: linha fina lilás → rosa com um coração (Chrome, Edge e Safari) */
+  :root { --scroll-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.5C7 17.6 2 13.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600c0 5-5 9-10 12.900z' fill='%23c497fa' stroke='%230a0a0a' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .light { --scroll-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.5C7 17.6 2 13.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.600 1 4.600 2.600C13 4 14.700 3 16.600 3 19.600 3 22 5.500 22 8.600c0 5-5 9-10 12.900z' fill='%238b45d9' stroke='%23fbfaf9' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb:vertical {
+    min-height: 64px;
+    background:
+      var(--scroll-heart) center / 14px 14px no-repeat,
+      radial-gradient(circle closest-side, hsl(var(--lilac)) 90%, transparent) top center / 3px 3px no-repeat,
+      radial-gradient(circle closest-side, hsl(var(--pink)) 90%, transparent) bottom center / 3px 3px no-repeat,
+      linear-gradient(180deg, hsl(var(--lilac)), hsl(var(--pink))) center / 3px calc(100% - 3px) no-repeat;
+  }
+  ::-webkit-scrollbar-thumb:horizontal { border: 5px solid hsl(var(--background)); border-radius: 100px; background: hsl(var(--lilac)); }
+  ::-webkit-scrollbar-corner { background: hsl(var(--background)); }
+  /* Firefox não aceita degradê: usa o lilás */
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: hsl(var(--lilac)) hsl(var(--background)); }
+  }
   ::selection { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
   :focus-visible { outline: 2px solid hsl(var(--pink)); outline-offset: 3px; }
 }
