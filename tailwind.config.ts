@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Bodoni Moda'", "serif"],
-        body: ["'Manrope'", "sans-serif"],
-        mono: ["'JetBrains Mono'", "monospace"],
+        display: ["'Newsreader Variable'", "serif"],
+        body: ["'Instrument Sans Variable'", "sans-serif"],
+        mono: ["'JetBrains Mono Variable'", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

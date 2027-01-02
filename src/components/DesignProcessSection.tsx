@@ -1,65 +1,43 @@
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll } from "motion/react";
+import { Headline, Reveal, SectionLabel } from "./StudioElements";
 
 const steps = [
-  { num: "1", title: "Descoberta", subtitle: "Pesquisa e estratégia", desc: "Antes de qualquer traço, mergulho no problema. Entrevistas com usuários, análise competitiva e mapeamento do contexto — porque soluções sólidas nascem de perguntas certas." },
-  { num: "2", title: "Estrutura", subtitle: "Arquitetura da informação", desc: "Wireframes e fluxos que traduzem a lógica em forma. A arquitetura da informação como espinha dorsal de toda experiência — clara, hierárquica, intencional." },
-  { num: "3", title: "Expressão", subtitle: "Design de interfaces", desc: "Cor, tipografia, espaço e movimento a serviço da mensagem. Cada decisão visual tem razão de ser — estética não como enfeite, mas como comunicação." },
-  { num: "4", title: "Vida", subtitle: "Prototipação e interação", desc: "Protótipos que respiram. Interações que guiam, feedbacks que confirmam. A interface ganha movimento e o design torna-se real — testável, iterável, vivo." },
-  { num: "5", title: "Refinamento", subtitle: "Testes e refinamento", desc: "Testes com usuários reais revelam o que a tela não mostra. Cada insight é um dado, cada ajuste é melhoria. Iterar não é falhar — é afinar." },
+  { title: "Descoberta", subtitle: "Pesquisa e estratégia", desc: "Antes de qualquer traço, mergulho no problema. Entrevistas com usuários, análise competitiva e mapeamento do contexto — porque soluções sólidas nascem de perguntas certas." },
+  { title: "Estrutura", subtitle: "Arquitetura da informação", desc: "Wireframes e fluxos que traduzem a lógica em forma. A arquitetura da informação como espinha dorsal de toda experiência — clara, hierárquica, intencional." },
+  { title: "Expressão", subtitle: "Design de interfaces", desc: "Cor, tipografia, espaço e movimento a serviço da mensagem. Cada decisão visual tem razão de ser — estética não como enfeite, mas como comunicação." },
+  { title: "Vida", subtitle: "Prototipação e interação", desc: "Protótipos que respiram. Interações que guiam, feedbacks que confirmam. A interface ganha movimento e o design torna-se real — testável, iterável, vivo." },
+  { title: "Refinamento", subtitle: "Testes e refinamento", desc: "Testes com usuários reais revelam o que a tela não mostra. Cada insight é um dado, cada ajuste é melhoria. Iterar não é falhar — é afinar." },
 ];
 
-const DesignProcessSection = () => {
-  const { ref, isVisible } = useScrollAnimation();
+export default function DesignProcessSection() {
+  const ref = useRef<HTMLOListElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 70%"] });
 
   return (
-    <section id="process" className="relative py-24 md:py-32 overflow-hidden">
-      <div ref={ref} className="max-w-editorial mx-auto px-6 md:px-16">
-        <div className={`flex items-baseline gap-6 mb-16 md:mb-20 scroll-hidden ${isVisible ? "scroll-visible" : ""}`}>
-          <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">05 / Processo</span>
-          <div className="flex-1 h-px bg-border" />
-        </div>
-
-        <div className={`max-w-3xl mb-20 md:mb-28 scroll-hidden ${isVisible ? "scroll-visible" : ""}`} style={{ transitionDelay: isVisible ? "150ms" : "0ms" }}>
-          <p className="label-eyebrow mb-4 text-accent">Processo criativo</p>
-          <h2 className="display-tight text-5xl md:text-6xl lg:text-7xl font-light leading-[0.95]">
-            Método que<br />
-            <span className="display-italic">transforma.</span>
-          </h2>
-        </div>
-
-        {/* Editorial step list */}
-        <div className="md:pl-8">
-          {steps.map((step, i) => (
-            <div
-              key={step.num}
-              className={`group relative grid md:grid-cols-12 gap-6 py-10 md:py-12 border-b border-border first:border-t scroll-hidden-card ${isVisible ? "scroll-visible-card" : ""}`}
-              style={{ transitionDelay: isVisible ? `${i * 120}ms` : "0ms" }}
-            >
-              {/* Number with circle */}
-              <div className="md:col-span-1 flex items-start">
-                <span className="w-9 h-9 rounded-full border border-border flex items-center justify-center font-mono text-xs text-muted-foreground group-hover:border-accent group-hover:text-accent transition-all">
-                  {step.num}
-                </span>
-              </div>
-              {/* Title */}
-              <div className="md:col-span-4 md:border-l md:border-border md:pl-6">
-                <h3 className="font-display text-3xl md:text-4xl font-light leading-tight">
-                  {step.title}
-                </h3>
-                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent mt-2">
-                  {step.subtitle}
-                </p>
-              </div>
-              {/* Description */}
-              <div className="md:col-span-7 font-body text-sm md:text-base text-muted-foreground leading-relaxed">
-                {step.desc}
-              </div>
-            </div>
-          ))}
+    <section id="process" className="studio-section process-section">
+      <div className="editorial-wrap">
+        <SectionLabel num="05">Processo criativo</SectionLabel>
+        <div className="process-grid">
+          <div className="process-title">
+            <Headline className="studio-heading" lines={["Método que", <em>transforma.</em>]} />
+          </div>
+          <ol ref={ref} className="process-list">
+            <motion.span className="process-line" style={{ scaleY: reduced ? 1 : scrollYProgress }} aria-hidden="true" />
+            {steps.map((step, i) => (
+              <li key={step.title}>
+                <span className="process-number" aria-hidden="true">{i + 1}</span>
+                <Reveal>
+                  <h3>{step.title}</h3>
+                  <p className="process-subtitle">{step.subtitle}</p>
+                  <p>{step.desc}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
   );
-};
-
-export default DesignProcessSection;
+}

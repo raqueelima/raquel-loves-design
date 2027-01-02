@@ -1,5 +1,20 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import ProjectShowcase from "@/components/ProjectShowcase";
-import { Reveal, SectionLabel } from "@/components/StudioElements";
-export default function ProjectsPage(){return <main id="conteudo" className="projects-page editorial-wrap"><SectionLabel num="P"><Link to="/" className="inline-flex items-center gap-2"><ArrowLeft size={14}/> Voltar ao início</Link></SectionLabel><Reveal><p className="label-eyebrow text-accent">Uma seleção de possibilidades</p><h1 className="studio-heading project-page-title">Tecnologia em ação.<br /><em>Ideias em movimento.</em></h1><p className="project-page-intro">Uma seleção de projetos onde estética, estratégia e usabilidade caminham juntas. Cada criação tem sua própria história.</p></Reveal><ProjectShowcase/><Reveal className="project-page-cta"><p className="label-eyebrow">Seu projeto pode ser o próximo</p><h2 className="studio-heading">Vamos criar <em>juntos?</em></h2><Link to="/#contact" className="studio-button">Entrar em contato <ArrowUpRight size={18}/></Link></Reveal></main>}
+import { Headline, Reveal } from "@/components/StudioElements";
+
+export default function ProjectsPage() {
+  return (
+    <main id="conteudo" className="projects-page editorial-wrap">
+      <Link to="/" className="studio-link"><ArrowLeft size={17} /> Voltar ao início</Link>
+      <Headline as="h1" className="studio-heading project-page-title" lines={["Tecnologia em ação.", <em>Ideias em movimento.</em>]} />
+      <p className="project-page-intro">Uma seleção de projetos onde estética, estratégia e usabilidade caminham juntas. Cada criação tem sua própria história.</p>
+      <ProjectShowcase />
+      <Reveal className="project-page-cta">
+        <h2 className="studio-heading">Vamos criar <em>juntos?</em></h2>
+        <p>Seu projeto pode ser o próximo.</p>
+        <Link to="/#contact" className="studio-button">Entrar em contato <ArrowUpRight size={18} /></Link>
+      </Reveal>
+    </main>
+  );
+}
