@@ -28,7 +28,6 @@ export default function ProjectShowcase({ compact = false }: { compact?: boolean
               }}
             >
               <img src={p.image} alt={p.alt} loading="lazy" decoding="async" width={p.shot?.width ?? 1280} height={p.shot?.height ?? 960} />
-              <span className="project-status"><span className="status-dot" />{p.status}</span>
               {published ? (
                 <a href={p.link} target="_blank" rel="noopener noreferrer" className="project-cover" aria-label={`Abrir o site ${p.title} em nova aba`}>
                   <span className="project-cursor"><ArrowUpRight size={26} /></span>
@@ -50,7 +49,7 @@ export default function ProjectShowcase({ compact = false }: { compact?: boolean
             ) : compact ? (
               <Link to={`/projetos#${p.slug}`} className="studio-link">Conhecer projeto <ArrowUpRight size={16} /></Link>
             ) : (
-              <span className="project-unavailable">Link em breve · projeto em desenvolvimento</span>
+              <span className="project-unavailable">Link em breve · em preparação</span>
             )}
           </Reveal>
         </article>

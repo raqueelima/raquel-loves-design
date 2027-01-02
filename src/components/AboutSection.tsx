@@ -16,11 +16,12 @@ export default function AboutSection() {
         <SectionLabel num="01">Além da interface</SectionLabel>
         <div className="about-grid">
           <div className="about-photo">
-            <div ref={ref}>
-              <motion.div className="portrait-frame" initial={reduced ? false : { clipPath: "inset(100% 0 0 0)" }} whileInView={{ clipPath: "inset(0% 0 0 0)" }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 1.1, ease: EASE }}>
+            {/* o observador fica no contêiner: um elemento 100% recortado nunca é considerado visível */}
+            <motion.div ref={ref} initial={reduced ? false : "hidden"} whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+              <motion.div className="portrait-frame" variants={{ hidden: { clipPath: "inset(100% 0 0 0)" }, show: { clipPath: "inset(0% 0 0 0)" } }} transition={{ duration: 1.1, ease: EASE }}>
                 <motion.img src={portraitLarge} srcSet={`${portraitSmall} 640w, ${portraitLarge} 1100w`} sizes="(max-width: 899px) 90vw, 520px" width={1100} height={1466} alt="Retrato de Raquel Lima, de óculos e cabelos cacheados" loading="lazy" decoding="async" style={{ y: reduced ? 0 : y }} />
               </motion.div>
-            </div>
+            </motion.div>
             <p className="photo-note">Uma mente curiosa.<br /><em>Infinitas possibilidades.</em></p>
           </div>
           <div className="about-copy">

@@ -15,7 +15,7 @@ const storedLight = () => {
   try { return localStorage.getItem("theme") === "light"; } catch { return false; }
 };
 
-export default function Navbar() {
+export default function Navbar({ ready }: { ready: boolean }) {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -51,7 +51,7 @@ export default function Navbar() {
       }),
     );
     return () => { cancelAnimationFrame(frame); observer.disconnect(); };
-  }, [location.pathname]);
+  }, [location.pathname, ready]); // as seções são remontadas quando a abertura termina
 
   useEffect(() => {
     if (!open) return;

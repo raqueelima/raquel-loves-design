@@ -13,7 +13,7 @@ const META: Record<string, { title: string; description: string }> = {
   },
   "/projetos": {
     title: "Projetos | Raquel Lima",
-    description: "Projetos de Raquel Lima em web design, UX/UI e produto digital.",
+    description: "Projetos de Raquel Lima em web design e UX/UI.",
   },
 };
 
@@ -62,7 +62,7 @@ export default function StudioLayout() {
       <div {...(intro ? { inert: "" } : {})}>
         <a className="skip-content" href="#conteudo">Pular para o conteúdo</a>
         <motion.div className="scroll-progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" />
-        <Navbar />
+        <Navbar ready={!intro} />
         {/* a chave reinicia as animações de entrada depois da introdução e a cada rota */}
         <div key={`${location.pathname}-${intro}`}>
           <Outlet />

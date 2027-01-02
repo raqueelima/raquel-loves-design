@@ -1,6 +1,5 @@
 import camila from "@/assets/project-camila-site.webp";
 import caroline from "@/assets/project-caroline-site.webp";
-import agendai from "@/assets/project-agendai.webp";
 
 export interface Project {
   slug: string;
@@ -14,7 +13,6 @@ export interface Project {
   image: string;
   alt: string;
   link: string;
-  status: string;
   /** medidas da captura de tela, para exibir o site sem cortes */
   shot?: { width: number; height: number };
 }
@@ -35,7 +33,6 @@ export const projects: Project[] = [
     alt: "Página inicial do site da dermatologista Camila Cruz",
     link: "https://camilacruzdermatologia.com.br",
     shot: { width: 1905, height: 991 },
-    status: "Em desenvolvimento",
   },
   {
     slug: "caroline-gabriela-biomedica",
@@ -51,21 +48,5 @@ export const projects: Project[] = [
     alt: "Página inicial do site da Dra. Caroline Gabriela, biomédica esteta",
     link: "https://dracarolinegabriela.vercel.app",
     shot: { width: 1901, height: 969 },
-    status: "Em desenvolvimento",
-  },
-  {
-    slug: "agendai",
-    num: "03",
-    year: "2026",
-    title: "AgendAI",
-    category: "Product · Startup",
-    shortDesc: "Agendamento inteligente focado em experiência do usuário.",
-    description:
-      "Projeto startup focado em agendamento inteligente e experiência do usuário. Interfaces que combinam IA, simplicidade e fluidez.",
-    tags: ["Product Design", "UX", "AI"],
-    image: agendai,
-    alt: "Mockup do produto AgendAI com interface de agendamento inteligente",
-    link: "#", // 👉 substitua pelo link real
-    status: "Em desenvolvimento",
   },
 ];
